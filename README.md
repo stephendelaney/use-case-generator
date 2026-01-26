@@ -5,6 +5,7 @@ A tool that transforms Business Process Model and Notation (BPMN) diagrams into 
 This tool implements the transformation rules described in the research paper:
 **"From Business Process Models to Use Case Models"** by Estrela Cruz et al.
 
+<<<<<<< HEAD
 ## 🌐 Web Version (No Installation Required)
 
 **Try it now:** [https://stephendelaney.github.io/use-case-generator/](https://stephendelaney.github.io/use-case-generator/)
@@ -41,6 +42,19 @@ python3 main.py
 ```
 
 ### Desktop App Features
+=======
+## Web Version
+
+Try the live web application: **[Use Case Generator Web App](https://stephendelaney.github.io/use-case-generator/)**
+
+The web version runs entirely in your browser with no server required. Simply upload a BPMN file and generate use cases instantly.
+
+## Desktop Version
+
+A Python desktop application is also available with additional features like direct PNG/SVG export and offline use.
+
+## Features
+>>>>>>> origin/main
 
 - **Parse BPMN 2.0 XML files** - Supports standard BPMN elements including activities, participants, gateways, events, and flows
 - **Automatic Use Case Generation** - Transforms BPMN elements into structured use cases following research-based rules

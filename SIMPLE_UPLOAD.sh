@@ -14,10 +14,30 @@ if [ ! -d ".git" ]; then
     echo ""
 fi
 
+# Add/update remote
+git remote remove origin 2>/dev/null
+git remote add origin https://github.com/stephendelaney/use-case-generator.git
+
+# Fetch existing content from GitHub
+echo "Fetching existing content from GitHub..."
+git fetch origin
+
+# Check if remote has content
+if git show-ref --verify --quiet refs/remotes/origin/main; then
+    echo "Remote repository has existing content."
+    echo "Merging with local files..."
+    git branch -M main
+    git merge origin/main --allow-unrelated-histories -m "Merge remote changes"
+else
+    echo "Remote repository is empty or has no main branch."
+    git branch -M main
+fi
+
 # Add all files (respecting .gitignore)
 git add .
 
 # Show what will be committed
+echo ""
 echo "Files to be committed:"
 git status --short
 
@@ -27,18 +47,14 @@ echo ""
 
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     # Commit
-    git commit -m "Add web app and desktop application
+    git commit -m "Add complete project: web app and desktop application
 
 - Browser-based web app for GitHub Pages
 - Python desktop application with full GUI
-- Examples and documentation"
-
-    # Add/update remote
-    git remote remove origin 2>/dev/null
-    git remote add origin https://github.com/stephendelaney/use-case-generator.git
+- Examples and documentation
+- Comprehensive README and guides"
 
     # Push
-    git branch -M main
     git push -u origin main
 
     echo ""
@@ -49,4 +65,7 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo "2. Enable GitHub Pages: Source = main branch, folder = / (root)"
     echo "3. Wait 2-3 minutes"
     echo "4. Visit: https://stephendelaney.github.io/use-case-generator/"
+else
+    echo ""
+    echo "❌ Upload cancelled"
 fi
