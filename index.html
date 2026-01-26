@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPMN to Use Case Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>BPMN to Use Case Generator</h1>
+            <p class="subtitle">Transform Business Process Models into Use Case Diagrams</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h2>Upload BPMN File</h2>
+                    <p>Drag and drop your BPMN XML file here, or click to browse</p>
+                    <input type="file" id="fileInput" accept=".bpmn,.xml" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        Choose File
+                    </button>
+                </div>
+
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-details">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                            <polyline points="13 2 13 9 20 9"></polyline>
+                        </svg>
+                        <div>
+                            <div class="file-name" id="fileName"></div>
+                            <div class="file-size" id="fileSize"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="clearFile()">Remove</button>
+                </div>
+
+                <button class="btn btn-primary btn-large" id="generateBtn" style="display: none;" onclick="generateUseCases()">
+                    Generate Use Cases
+                </button>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('useCases')">Use Cases</button>
+                    <button class="tab" onclick="showTab('diagram')">PlantUML Diagram</button>
+                    <button class="tab" onclick="showTab('bpmn')">BPMN Structure</button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="useCasesTab" class="tab-panel active">
+                        <div class="toolbar">
+                            <h3>Generated Use Cases</h3>
+                            <div class="export-buttons">
+                                <button class="btn btn-small" onclick="exportAs('text')">Export as Text</button>
+                                <button class="btn btn-small" onclick="exportAs('markdown')">Export as Markdown</button>
+                                <button class="btn btn-small" onclick="exportAs('json')">Export as JSON</button>
+                            </div>
+                        </div>
+                        <div id="useCasesContent" class="content-area"></div>
+                    </div>
+
+                    <div id="diagramTab" class="tab-panel">
+                        <div class="toolbar">
+                            <h3>PlantUML Diagram Code</h3>
+                            <div class="export-buttons">
+                                <button class="btn btn-small" onclick="copyToClipboard()">Copy to Clipboard</button>
+                                <button class="btn btn-small" onclick="exportAs('plantuml')">Download .puml</button>
+                                <button class="btn btn-small" onclick="renderPlantUML()">Render Diagram</button>
+                            </div>
+                        </div>
+                        <pre id="diagramContent" class="content-area code"></pre>
+                        <div id="diagramRender" class="diagram-render" style="display: none;">
+                            <img id="diagramImage" alt="Use Case Diagram">
+                        </div>
+                    </div>
+
+                    <div id="bpmnTab" class="tab-panel">
+                        <div class="toolbar">
+                            <h3>BPMN Structure</h3>
+                        </div>
+                        <div id="bpmnContent" class="content-area"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <h2>About This Tool</h2>
+                <p>
+                    This tool transforms Business Process Model and Notation (BPMN) diagrams into Use Case models.
+                    It implements transformation rules from the research paper
+                    <em>"From Business Process Models to Use Case Models"</em> by Estrela Cruz et al.
+                </p>
+
+                <div class="features">
+                    <div class="feature">
+                        <h3>Rule 1: Activity → Use Case</h3>
+                        <p>Each BPMN activity generates one use case</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Rule 2: Participant → Actor</h3>
+                        <p>Each BPMN participant becomes an actor</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Rule 3: Connections → Descriptions</h3>
+                        <p>Flows and associations create use case descriptions</p>
+                    </div>
+                </div>
+
+                <div class="github-link">
+                    <p>
+                        <strong>Desktop Version Available:</strong>
+                        For advanced features including PNG/SVG export and offline use,
+                        check out the Python desktop application on
+                        <a href="https://github.com/yourusername/UseCaseGeneratorfromBPMDiagram" target="_blank">GitHub</a>
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Based on research by Estrela Cruz et al. | Built with JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="bpmn-parser.js"></script>
+    <script src="use-case-generator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

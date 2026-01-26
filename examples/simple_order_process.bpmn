@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                   xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                   xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                   xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                   id="Definitions_1"
+                   targetNamespace="http://example.com/bpmn">
+  
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Participant_Customer" name="Customer" processRef="Process_1"/>
+    <bpmn:participant id="Participant_OrderSystem" name="Order System" processRef="Process_2"/>
+    <bpmn:messageFlow id="MessageFlow_1" name="Order Request" 
+                      sourceRef="Activity_SubmitOrder" targetRef="Activity_ProcessOrder"/>
+    <bpmn:messageFlow id="MessageFlow_2" name="Order Confirmation" 
+                      sourceRef="Activity_SendConfirmation" targetRef="Participant_Customer"/>
+  </bpmn:collaboration>
+  
+  <bpmn:process id="Process_1" name="Customer Order Process" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_1" name="Need to Order">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    
+    <bpmn:task id="Activity_SubmitOrder" name="Submit Order">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    
+    <bpmn:endEvent id="EndEvent_1" name="Order Placed">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+    </bpmn:endEvent>
+    
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Activity_SubmitOrder"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_SubmitOrder" targetRef="EndEvent_1"/>
+  </bpmn:process>
+  
+  <bpmn:process id="Process_2" name="Order Processing" isExecutable="false">
+    <bpmn:task id="Activity_ProcessOrder" name="Process Order">
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    
+    <bpmn:exclusiveGateway id="Gateway_1" name="Payment Valid?">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    
+    <bpmn:task id="Activity_SendConfirmation" name="Send Confirmation">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    
+    <bpmn:task id="Activity_RejectOrder" name="Reject Order">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:task>
+    
+    <bpmn:endEvent id="EndEvent_2">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+    </bpmn:endEvent>
+    
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_ProcessOrder" targetRef="Gateway_1"/>
+    <bpmn:sequenceFlow id="Flow_4" name="Yes" sourceRef="Gateway_1" targetRef="Activity_SendConfirmation"/>
+    <bpmn:sequenceFlow id="Flow_5" name="No" sourceRef="Gateway_1" targetRef="Activity_RejectOrder"/>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_SendConfirmation" targetRef="EndEvent_2"/>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_RejectOrder" targetRef="EndEvent_2"/>
+  </bpmn:process>
+  
+</bpmn:definitions>
